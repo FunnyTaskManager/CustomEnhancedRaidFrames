@@ -1,4 +1,5 @@
-## Interface: 30300
+## Interface: 50400
+## Author: Sirus
 ## Title: Custom Enhanced Raid Frames
 ## Notes: |@Version: 9@|Extended Standart Raid\Party Frames
 ## Version: 1.1
