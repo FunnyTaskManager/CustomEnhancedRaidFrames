@@ -7,7 +7,7 @@ local LibStub = LibStub
 local gui = LibStub("AceGUI-3.0")
 local reg = LibStub("AceConfigRegistry-3.0")
 
-local MAJOR, MINOR = "AceConfigDialog-3.0", 79
+local MAJOR, MINOR = "AceConfigDialog-3.0", 1079
 local AceConfigDialog, oldminor = LibStub:NewLibrary(MAJOR, MINOR)
 
 if not AceConfigDialog then return end
@@ -1771,8 +1771,10 @@ local function RefreshOnUpdate(this)
 end
 
 -- Upgrade the OnUpdate script as well, if needed.
-if AceConfigDialog.frame:GetScript("OnUpdate") then
-	AceConfigDialog.frame:SetScript("OnUpdate", RefreshOnUpdate)
+do
+	local frame = AceConfigDialog.frame
+	local handler = frame.GetScript
+	if handler(frame, "OnUpdate") then frame:SetScript("OnUpdate", RefreshOnUpdate) end
 end
 
 --- Close all open options windows

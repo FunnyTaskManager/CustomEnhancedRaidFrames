@@ -8,7 +8,7 @@ local AGSMW = LibStub("AceGUISharedMediaWidgets-1.0")
 
 do
 	local widgetType = "LSM30_Background"
-	local widgetVersion = 12
+	local widgetVersion = 1012
 
 	local contentFrameCache = {}
 	local function ReturnSelf(self)
@@ -70,6 +70,7 @@ do
 	end
 
 	local function OnAcquire(self)
+		self:SetList()
 		self:SetHeight(44)
 		self:SetWidth(200)
 	end
